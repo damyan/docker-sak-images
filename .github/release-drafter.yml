@@ -1,55 +1,58 @@
 name-template: 'v$RESOLVED_VERSION'
 tag-template: 'v$RESOLVED_VERSION'
 categories:
-- title: 'Features'
-  labels:
-  - 'feature'
-  - 'enhancement'
-  - 'dockerfiles'
-- title: 'Bug Fixes'
-  labels:
-  - 'fix'
-  - 'bugfix'
-  - 'bug'
-- title: 'Maintenance'
-  labels:
-  - 'chore'
-  - 'dependencies'
-  - 'documentation'
-change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
+  - title: 'Features'
+    labels:
+      - 'feature'
+      - 'enhancement'
+      - 'dockerfiles'
+  - title: 'Bug Fixes'
+    labels:
+      - 'fix'
+      - 'bugfix'
+      - 'bug'
+  - title: 'Maintenance'
+    labels:
+      - 'chore'
+      - 'dependencies'
+      - 'documentation'
+change-template: '- $CHANGE_TITLE @$CHANGE_AUTHOR ($CHANGE_REFERENCE)'
 change-title-escapes: '\<*_&' # You can add # and @ to disable mentions, and add ` to disable code blocks.
 version-resolver:
   major:
     labels:
-    - 'major'
+      - 'major'
   minor:
     labels:
-    - 'minor'
+      - 'minor'
   patch:
     labels:
-    - 'patch'
+      - 'patch'
   default: patch
 exclude-labels:
-- 'skip-changelog'
+  - 'skip-changelog'
 autolabeler:
-- label: 'dockerfile'
-  files:
-  - '/**/Dockerfile'
-- label: 'documentation'
-  files:
-  - '**/*.md'
-  branch:
-  - '/docs{0,1}\/.+/'
-- label: 'bug'
-  branch:
-  - '/fix\/.+/'
-  title:
-  - '/fix/i'
-- label: 'enhancement'
-  branch:
-  - '/feature\/.+/'
-  body:
-  - '/JIRA-[0-9]{1,4}/'
+  - label: 'dockerfile'
+    files:
+      - '/**/Dockerfile'
+  - label: 'documentation'
+    files:
+      - '**/*.md'
+    branch:
+      - '/docs{0,1}\/.+/'
+  - label: 'bug'
+    branch:
+      - '/fix\/.+/'
+    title:
+      - '/fix/i'
+  - label: 'enhancement'
+    branch:
+      - '/feature\/.+/'
+  - label: 'enhancement'
+    branch:
+      - '/enh\/.+/'
+    body:
+      - '/JIRA-[0-9]{1,4}/'
 template: |
   ## Changes
   $CHANGES
