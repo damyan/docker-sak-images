@@ -14,8 +14,6 @@ jobs:
         id: dependabot-metadata
         uses: dependabot/fetch-metadata@v3
       - uses: actions/checkout@v7
-      - name: Setup gh cli
-        uses: ksivamuthu/actions-setup-gh-cli@v3
       - name: Approve a Dependabot PR
         run: gh pr review --approve "$PR_URL"
         env:
